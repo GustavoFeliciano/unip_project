@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Controle de Tarefas</title>
+  <!-- Tailwind CSS via CDN for rápida prototipação -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:," />
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+  <div class="w-full max-w-2xl p-4 bg-white rounded-lg shadow">
+    <h1 class="text-2xl font-bold mb-4 text-center">Sistema de Controle de Tarefas</h1>
+    <!-- Formulário de cadastro de tarefa -->
+    <form id="task-form" class="flex flex-col sm:flex-row items-center gap-2 mb-4">
+      <input
+        type="text"
+        id="task-title"
+        class="flex-grow border border-gray-300 rounded px-3 py-2 focus:outline-none"
+        placeholder="Digite o título da tarefa"
+        required
+      />
+      <button
+        type="submit"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+      >Adicionar</button>
+    </form>
+    <!-- Filtros de status -->
+    <div id="filters" class="flex justify-center gap-2 mb-4">
+      <button data-filter="all" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Todas</button>
+      <button data-filter="active" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Pendentes</button>
+      <button data-filter="completed" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Concluídas</button>
+    </div>
+    <!-- Lista de tarefas -->
+    <ul id="task-list" class="space-y-2"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
